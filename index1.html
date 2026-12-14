@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<!-- This tells the browser that we are using modern HTML5. -->
+<html lang="en">
+
+<head>
+    <!-- Character settings help the browser display text correctly. -->
+    <meta charset="UTF-8">
+
+    <!-- This makes the page fit phone, tablet, and computer screens. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- This text appears on the browser tab. -->
+    <title>Student Registration Form</title>
+
+    <!-- CSS starts here. CSS controls the appearance of the page. -->
+    <style>
+
+        /* Select the whole page and remove the browser's default spacing. */
+        * {
+            box-sizing: border-box;
+        }
+
+        /* These styles apply to the visible page. */
+        body {
+            font-family: Arial, sans-serif; /* Sets the font. */
+            background-color: #eef3f9;      /* Sets the page background. */
+            margin: 0;                       /* Removes outside spacing. */
+            padding: 25px;                   /* Adds space around the page. */
+            color: #24364b;                  /* Sets the normal text colour. */
+        }
+
+        /* This is the white box that holds the form. */
+        .container {
+            max-width: 650px;                /* Stops the form becoming too wide. */
+            margin: 25px auto;                /* Centres the box horizontally. */
+            background-color: white;         /* Makes the box white. */
+            padding: 30px;                    /* Adds space inside the box. */
+            border: 1px solid #d7e0eb;       /* Adds a light border. */
+            border-radius: 10px;              /* Makes the corners rounded. */
+        }
+
+        /* Main page heading. */
+        h1 {
+            text-align: center;               /* Centres the heading. */
+            color: #244f83;                   /* Makes the heading blue. */
+            margin-bottom: 8px;
+        }
+
+        /* Short sentence under the heading. */
+        .intro {
+            text-align: center;
+            color: #68788d;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        /* Labels describe what information belongs in each field. */
+        label {
+            display: block;                  /* Places each label on its own line. */
+            font-weight: bold;                /* Makes label text bold. */
+            margin-top: 15px;
+            margin-bottom: 6px;
+        }
+
+        /* These styles apply to common form fields. */
+        input,
+        select,
+        textarea {
+            width: 100%;                      /* Uses the full available width. */
+            padding: 10px;                    /* Adds space inside the field. */
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Shows which field the user is currently selecting. */
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #3478b9;
+        }
+
+        /* Radio buttons and checkboxes should keep their natural size. */
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        /* A fieldset groups related choices together. */
+        fieldset {
+            margin-top: 18px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+        }
+
+        /* The legend is the title of a fieldset. */
+        legend {
+            font-weight: bold;
+            color: #244f83;
+            padding: 0 5px;
+        }
+
+        /* These labels are used beside radio buttons and checkboxes. */
+        .choice {
+            display: inline-block;            /* Allows choices to sit side by side. */
+            font-weight: normal;
+            margin: 5px 14px 5px 0;
+        }
+
+        /* Textarea lets the user type a longer address. */
+        textarea {
+            resize: vertical;                 /* Allows vertical resizing only. */
+        }
+
+        /* Main submit button. */
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #244f83;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            cursor: pointer;                  /* Shows a hand pointer on hover. */
+        }
+
+        /* Changes the button colour when the mouse is over it. */
+        button:hover {
+            background-color: #183b65;
+        }
+
+        /* Reset button has a different colour. */
+        .reset-button {
+            background-color: #6b7280;
+            margin-top: 10px;
+        }
+
+        .reset-button:hover {
+            background-color: #4b5563;
+        }
+
+        /* This message is hidden until the form is submitted. */
+        #success-message {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e5f5e9;
+            border: 1px solid #a8d5b5;
+            border-radius: 5px;
+            color: #176534;
+            text-align: center;
+        }
+
+        /* On small screens, reduce the space around the form. */
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 20px;
+                margin: 10px auto;
+            }
+        }
+
+    </style>
+    <!-- CSS ends here. -->
+</head>
+
+<body>
+
+    <!-- The main container keeps the form together. -->
+    <div class="container">
+
+        <h1>Student Registration</h1>
+        <p class="intro">Please complete the form below.</p>
+
+        <!-- The form contains all the fields the user can fill in. -->
+        <form id="registration-form">
+
+            <!-- TEXT INPUT: asks the user for their name. -->
+            <label for="full-name">Full Name</label>
+            <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <!-- EMAIL INPUT: checks that the entry has an email format. -->
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="example@email.com"
+                required
+            >
+
+            <!-- PASSWORD INPUT: hides the characters while typing. -->
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                minlength="6"
+                required
+            >
+
+            <!-- TELEPHONE INPUT: intended for a phone number. -->
+            <label for="phone">Phone Number</label>
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+92 300 1234567"
+                required
+            >
+
+            <!-- DATE INPUT: opens the browser's date picker. -->
+            <label for="birth-date">Date of Birth</label>
+            <input
+                type="date"
+                id="birth-date"
+                name="birthDate"
+                required
+            >
+
+            <!-- RADIO BUTTONS: the shared name means only one can be selected. -->
+            <fieldset>
+                <legend>Gender</legend>
+
+                <label class="choice">
+                    <input type="radio" name="gender" value="Male" required>
+                    Male
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="gender" value="Female">
+                    Female
+                </label>
+
+                <label class="choice">
+                    <input type="radio" name="gender" value="Other">
+                    Other
+                </label>
+            </fieldset>
+
+            <!-- CHECKBOXES: users can select more than one hobby. -->
+            <fieldset>
+                <legend>Hobbies</legend>
+
+                <label class="choice">
+                    <input type="checkbox" name="hobbies" value="Reading">
+                    Reading
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="hobbies" value="Sports">
+                    Sports
+                </label>
+
+                <label class="choice">
+                    <input type="checkbox" name="hobbies" value="Coding">
+                    Coding
+                </label>
+            </fieldset>
+
+            <!-- SELECT: creates a dropdown list. -->
+            <label for="country">Country</label>
+            <select id="country" name="country" required>
+                <option value="">Choose your country</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="United States">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="UAE">UAE</option>
+            </select>
+
+            <!-- TEXTAREA: suitable for longer text such as an address. -->
+            <label for="address">Address</label>
+            <textarea
+                id="address"
+                name="address"
+                rows="4"
+                placeholder="Enter your address"
+                required
+            ></textarea>
+
+            <!-- The submit button asks the browser to submit the form. -->
+            <button type="submit">Submit Registration</button>
+
+            <!-- The reset button clears the form fields. -->
+            <button type="reset" class="reset-button">Reset Form</button>
+
+        </form>
+
+        <!-- JavaScript will show this message after a valid submission. -->
+        <div id="success-message">
+            <h3>Registration Successful!</h3>
+            <p id="message-text"></p>
+        </div>
+
+    </div>
+
+    <!-- JavaScript starts here. It adds behaviour to the form. -->
+    <script>
+
+        // Find the form using the id written in the HTML.
+        const form = document.getElementById("registration-form");
+
+        // Find the success message area.
+        const successMessage = document.getElementById("success-message");
+
+        // Find the paragraph where the user's name will be displayed.
+        const messageText = document.getElementById("message-text");
+
+        // Listen for the moment when the user submits the form.
+        form.addEventListener("submit", function(event) {
+
+            // Stop the browser from reloading or leaving this page.
+            event.preventDefault();
+
+            // Read the name entered in the Full Name field.
+            const userName = document.getElementById("full-name").value;
+
+            // Put a personalised message inside the message paragraph.
+            messageText.textContent =
+                "Thank you, " + userName +
+                ". Your form has been submitted successfully.";
+
+            // Make the success message visible.
+            successMessage.style.display = "block";
+
+        });
+
+        // Listen for the Reset button.
+        form.addEventListener("reset", function() {
+
+            // Hide the old success message when the form is cleared.
+            successMessage.style.display = "none";
+
+        });
+
+    </script>
+    <!-- JavaScript ends here. -->
+
+</body>
+</html>
